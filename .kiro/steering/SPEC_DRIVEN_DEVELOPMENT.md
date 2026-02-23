@@ -31,7 +31,7 @@ AWS CDK stacks: DatabaseStack (DynamoDB), AuthStack (Cognito), SecurityStack (WA
 Lambda function handlers: ChatHandler (Bedrock integration), AuthHandler (token validation). Services: AuthService, ChatService, AIService, ConversationService, CacheService. DynamoDB repository layer. Request validation (Joi). Maps to `implementation/backend/`.
 
 ### frontend
-React application with AWS Cloudscape Design System. Auth UI, chat interface, conversation management. Zustand stores (auth, chat, conversations, UI). API client with auth interceptors. Routing with protected routes. Accessibility and PWA. Maps to `implementation/frontend/`.
+React application with AWS Cloudscape Design System. Auth UI, chat interface, conversation management. Zustand stores (auth, chat, conversations, UI). API client with auth interceptors. Routing with protected routes. Accessibility and PWA. Built with Vite for fast development and optimized production builds. Maps to `implementation/frontend/`.
 
 ### security
 Security hardening that layers on top of backend and frontend. JWT service (key rotation, JWKS caching), MFA/TOTP service, encryption service (AES-256-GCM, KMS), input sanitization middleware, security headers, GDPR compliance (data export, deletion, consent, audit), security monitoring. Code lives in `implementation/backend/` and `implementation/frontend/` — the spec tracks the work, not a separate deployment unit.

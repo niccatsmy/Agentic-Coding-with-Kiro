@@ -43,3 +43,4 @@
 - [ ] **Task 6.2: End-to-End Testing**
 - [ ] **Task 6.3: Performance Optimization**
 - [ ] **Task 6.4: Documentation & Deployment**
+- [x] **Task 6.5: Migrate to Vite** (completed - removed CRA, added Vite + Vitest)

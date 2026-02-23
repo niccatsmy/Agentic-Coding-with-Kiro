@@ -47,8 +47,8 @@ cd implementation/frontend
 # Set API URL
 echo "REACT_APP_API_URL=<your-api-url>" > .env.local
 
-# Start dev server
-npm start
+# Start dev server (Vite)
+npm run dev
 ```
 
 ## API Endpoints
@@ -158,8 +158,10 @@ npm test
 ### Frontend
 ```bash
 cd implementation/frontend
-npm start
-npm test
+npm run dev                # Start dev server (Vite)
+npm run build              # Production build
+npm test                   # Run tests (Vitest)
+npm run lint               # Lint code
 ```
 
 ### Infrastructure

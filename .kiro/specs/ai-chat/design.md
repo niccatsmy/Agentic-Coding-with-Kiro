@@ -6,7 +6,7 @@
 ┌─────────────────────────────────────────────────────────────────┐
 │                         FRONTEND LAYER                          │
 │  ┌──────────────────────────────────────────────────────────┐  │
-│  │  React App (AWS Cloudscape Design System)               │  │
+│  │  React App (AWS Cloudscape Design System + Vite)          │  │
 │  │  ┌────────────────┐  ┌──────────────┐  ┌──────────────┐ │  │
 │  │  │ ChatInterface  │  │ MessageBubble│  │ConversationList│ │
 │  │  └────────────────┘  └──────────────┘  └──────────────┘ │  │
