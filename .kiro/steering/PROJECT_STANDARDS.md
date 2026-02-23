@@ -103,15 +103,24 @@ export class ChatbotApiStack extends Stack {
       removalPolicy: RemovalPolicy.RETAIN,
     });
     
-    // Use environment variables for configuration
+    // Lambda with bundled dependencies
     const handler = new Function(this, 'ApiHandler', {
       functionName: `${props.projectName}-${props.environment}-api-handler`,
       runtime: Runtime.NODEJS_20_X,
       handler: 'index.handler',
-      code: Code.fromAsset('dist'),
+      code: Code.fromAsset('../backend', {
+        bundling: {
+          image: Runtime.NODEJS_20_X.bundlingImage,
+          command: [
+            'bash', '-c',
+            'npm ci --omit=dev && cp -r . /asset-output/',
+          ],
+        },
+      }),
       environment: {
         TABLE_NAME: table.tableName,
         ENVIRONMENT: props.environment,
+        // Note: AWS_REGION is automatically set by Lambda runtime
       },
     });
     
@@ -120,6 +129,13 @@ export class ChatbotApiStack extends Stack {
   }
 }
 ```
+
+**Lambda Deployment Best Practices:**
+- Always bundle dependencies with Lambda code using CDK bundling
+- Never set AWS_REGION manually (Lambda runtime provides it)
+- Use `npm ci --omit=dev` to install only production dependencies
+- DynamoDB tables: avoid duplicate partition/sort keys
+- Use `Code.fromAsset` with bundling, not just compiled `dist/` folder
 
 ### Error Handling
 ```typescript
@@ -381,3 +397,26 @@ LOG_LEVEL=info
 3. Verify rollback successful
 4. Document incident
 5. Create hotfix if needed
+
+
+## Common Pitfalls to Avoid
+
+### Lambda Deployment
+- ❌ **Don't**: Use `Code.fromAsset('../backend/dist')` without dependencies
+- ✅ **Do**: Use CDK bundling with `npm ci --omit=dev` to include node_modules
+- ❌ **Don't**: Set `AWS_REGION` in Lambda environment variables (reserved)
+- ✅ **Do**: Use `process.env.AWS_REGION` (automatically provided by runtime)
+
+### DynamoDB Schema
+- ❌ **Don't**: Use same attribute for both partition key and sort key
+- ✅ **Do**: Use single partition key if no sort key needed
+- ❌ **Don't**: Duplicate key names: `Key: { conversationId, conversationId }`
+- ✅ **Do**: Single key: `Key: { conversationId: conversationId }`
+
+### Frontend Build Tools
+- ❌ **Don't**: Use Create React App (deprecated, 878+ deprecated packages)
+- ✅ **Do**: Use Vite (modern, 10-100x faster, actively maintained)
+
+### TypeScript Compilation
+- ❌ **Don't**: Deploy only compiled JS without dependencies
+- ✅ **Do**: Bundle source + node_modules for Lambda deployment

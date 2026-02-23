@@ -85,11 +85,17 @@ cdk deploy --profile dev   # Deploy to dev
 See [chatbot-app spec](.kiro/specs/chatbot-app/design.md) for system architecture and component boundaries.
 
 **Tech Stack:**
-- **Frontend**: React 18, TypeScript, Vite, AWS Cloudscape Design System
+- **Frontend**: React 18, TypeScript, Vite (not Create React App), AWS Cloudscape Design System
 - **Backend**: AWS Lambda (Node.js 20), TypeScript
 - **Infrastructure**: AWS CDK, DynamoDB, API Gateway, Cognito, Bedrock
 - **Testing**: Jest, React Testing Library, Vitest
 - **Tooling**: ESLint, Prettier, Husky
+
+**Critical Rules:**
+- Use Vite for React apps (not Create React App - deprecated)
+- Lambda: Always bundle dependencies with CDK bundling
+- Lambda: Never set AWS_REGION env var (auto-provided by runtime)
+- DynamoDB: Don't use same attribute for partition and sort key
 
 ## Deployment
 

@@ -25,7 +25,6 @@ export class ChatStack extends cdk.Stack {
     this.conversationsTable = new dynamodb.Table(this, 'ConversationsTable', {
       tableName: `chatbot-${environment}-conversations`,
       partitionKey: { name: 'conversationId', type: dynamodb.AttributeType.STRING },
-      sortKey: { name: 'conversationId', type: dynamodb.AttributeType.STRING },
       billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
       removalPolicy: cdk.RemovalPolicy.RETAIN,
       pointInTimeRecovery: true,
@@ -54,14 +53,21 @@ export class ChatStack extends cdk.Stack {
       functionName: `chatbot-${environment}-chat-handler`,
       runtime: lambda.Runtime.NODEJS_20_X,
       handler: 'index.handler',
-      code: lambda.Code.fromAsset('../backend/dist'),
+      code: lambda.Code.fromAsset('../backend', {
+        bundling: {
+          image: lambda.Runtime.NODEJS_20_X.bundlingImage,
+          command: [
+            'bash', '-c',
+            'npm ci --omit=dev && cp -r . /asset-output/',
+          ],
+        },
+      }),
       timeout: cdk.Duration.seconds(30),
       memorySize: 512,
       environment: {
         CONVERSATIONS_TABLE: this.conversationsTable.tableName,
         MESSAGES_TABLE: this.messagesTable.tableName,
         BEDROCK_MODEL_ID: 'anthropic.claude-3-sonnet-20240229-v1:0',
-        AWS_REGION: this.region,
         ENVIRONMENT: environment,
       },
       logRetention: logs.RetentionDays.ONE_WEEK,

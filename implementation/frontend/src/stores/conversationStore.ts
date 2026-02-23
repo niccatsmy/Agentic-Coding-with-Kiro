@@ -25,7 +25,8 @@ export const useConversationStore = create<ConversationStore>((set, get) => ({
       const response = await apiClient.listConversations(20);
       set({ conversations: response.conversations, loading: false });
     } catch (error: any) {
-      set({ error: error.message, loading: false });
+      console.error('Failed to load conversations:', error);
+      set({ error: error.message || 'Failed to load conversations', loading: false });
     }
   },
 
