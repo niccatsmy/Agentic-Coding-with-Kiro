@@ -14,8 +14,12 @@
     "clean": "rm -rf build"
   },
   "dependencies": {
+    "@cloudscape-design/components": "^3.0.700",
+    "@cloudscape-design/global-styles": "^1.0.30",
+    "axios": "^1.7.9",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "zustand": "^5.0.2"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.2.0",

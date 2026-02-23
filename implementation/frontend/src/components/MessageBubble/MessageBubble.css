@@ -1,0 +1,28 @@
+.message-bubble {
+  margin-bottom: 12px;
+  max-width: 70%;
+}
+
+.user-message {
+  margin-left: auto;
+}
+
+.assistant-message {
+  margin-right: auto;
+}
+
+.message-content {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.message-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #666;
+}
+
+.error-indicator {
+  color: #d13212;
+  font-weight: 500;
+}
