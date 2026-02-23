@@ -11,12 +11,16 @@ npm install
 # Build all packages
 npm run build
 
-# Run tests
-npm test
+# Deploy to AWS
+cd implementation/infrastructure
+cdk deploy --context environment=dev
 
-# Deploy to dev
-./scripts/deploy.sh dev
+# Start frontend (after deployment)
+cd ../frontend
+npm start
 ```
+
+The frontend will be at http://localhost:3000
 
 ## Project Structure
 
@@ -100,11 +104,16 @@ See [chatbot-app spec](.kiro/specs/chatbot-app/design.md) for system architectur
 ## Deployment
 
 ```bash
-# Deploy to dev environment
-./scripts/deploy.sh dev
+# Build backend and infrastructure
+npm run build:backend
+npm run build:infra
+
+# Deploy to dev
+cd implementation/infrastructure
+cdk deploy --context environment=dev
 
 # Deploy to production
-./scripts/deploy.sh prod
+cdk deploy --context environment=prod
 ```
 
 ## Testing
