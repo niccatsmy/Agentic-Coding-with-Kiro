@@ -318,6 +318,37 @@ HTTP client with axios, auth interceptors, and typed API methods.
 
 **Alternatives Considered**: 
 - Client-side summarization (more client logic)
+
+### Decision 4: CORS Headers in Lambda
+**Choice**: Include CORS headers in all Lambda responses
+
+**Rationale**:
+- Required for browser-based frontend to call API
+- API Gateway CORS config alone is insufficient
+- Must be in Lambda response for proper browser access
+
+**Implementation**: All response helpers include Access-Control-Allow-Origin, Access-Control-Allow-Headers, Access-Control-Allow-Methods
+
+### Decision 5: Vite for Frontend Build
+**Choice**: Use Vite instead of Create React App
+
+**Rationale**:
+- Create React App is deprecated (878+ deprecated packages)
+- Vite is 10-100x faster for dev and build
+- Modern tooling with better DX
+- Active maintenance and community support
+
+**Implementation**: Use import.meta.env.VITE_* for environment variables (not process.env.REACT_APP_*)
+
+### Decision 6: Lambda Deployment with Bundling
+**Choice**: Use CDK bundling to include compiled code + dependencies
+
+**Rationale**:
+- Lambda needs both compiled JS and node_modules
+- CDK bundling ensures consistent deployment
+- Avoids manual dependency management
+
+**Implementation**: Build TypeScript locally, copy package.json to dist, use CDK bundling to install prod dependencies
 - Lambda-side summarization (custom implementation)
 
 **Implementation**: Enable compaction flag in Bedrock API calls

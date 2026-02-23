@@ -19,7 +19,12 @@ function getUserId(event: APIGatewayProxyEvent): string {
 function errorResponse(statusCode: number, error: string, message: string): APIGatewayProxyResult {
   return {
     statusCode,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Headers': 'Content-Type,Authorization',
+      'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
+    },
     body: JSON.stringify({ error, message }),
   };
 }
@@ -27,7 +32,12 @@ function errorResponse(statusCode: number, error: string, message: string): APIG
 function successResponse(statusCode: number, data: unknown): APIGatewayProxyResult {
   return {
     statusCode,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Headers': 'Content-Type,Authorization',
+      'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
+    },
     body: JSON.stringify(data),
   };
 }

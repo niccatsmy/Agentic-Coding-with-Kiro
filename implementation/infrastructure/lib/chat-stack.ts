@@ -53,12 +53,12 @@ export class ChatStack extends cdk.Stack {
       functionName: `chatbot-${environment}-chat-handler`,
       runtime: lambda.Runtime.NODEJS_20_X,
       handler: 'index.handler',
-      code: lambda.Code.fromAsset('../backend', {
+      code: lambda.Code.fromAsset('../backend/dist', {
         bundling: {
           image: lambda.Runtime.NODEJS_20_X.bundlingImage,
           command: [
             'bash', '-c',
-            'npm install --omit=dev --cache /tmp/.npm && cp -r . /asset-output/',
+            'cp -r . /asset-output/ && cd /asset-output && npm install --omit=dev',
           ],
           user: 'root',
         },
