@@ -58,8 +58,9 @@ export class ChatStack extends cdk.Stack {
           image: lambda.Runtime.NODEJS_20_X.bundlingImage,
           command: [
             'bash', '-c',
-            'npm ci --omit=dev && cp -r . /asset-output/',
+            'npm install --omit=dev --cache /tmp/.npm && cp -r . /asset-output/',
           ],
+          user: 'root',
         },
       }),
       timeout: cdk.Duration.seconds(30),

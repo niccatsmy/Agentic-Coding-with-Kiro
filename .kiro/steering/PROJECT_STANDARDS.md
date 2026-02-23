@@ -113,8 +113,9 @@ export class ChatbotApiStack extends Stack {
           image: Runtime.NODEJS_20_X.bundlingImage,
           command: [
             'bash', '-c',
-            'npm ci --omit=dev && cp -r . /asset-output/',
+            'npm install --omit=dev --cache /tmp/.npm && cp -r . /asset-output/',
           ],
+          user: 'root',
         },
       }),
       environment: {
@@ -133,7 +134,8 @@ export class ChatbotApiStack extends Stack {
 **Lambda Deployment Best Practices:**
 - Always bundle dependencies with Lambda code using CDK bundling
 - Never set AWS_REGION manually (Lambda runtime provides it)
-- Use `npm ci --omit=dev` to install only production dependencies
+- Use `npm install --omit=dev --cache /tmp/.npm` in bundling command
+- Set `user: 'root'` in bundling config to avoid permission issues
 - DynamoDB tables: avoid duplicate partition/sort keys
 - Use `Code.fromAsset` with bundling, not just compiled `dist/` folder
 
@@ -403,9 +405,11 @@ LOG_LEVEL=info
 
 ### Lambda Deployment
 - **Don't**: Use `Code.fromAsset('../backend/dist')` without dependencies
-- **Do**: Use CDK bundling with `npm ci --omit=dev` to include node_modules
+- **Do**: Use CDK bundling with `npm install --omit=dev --cache /tmp/.npm` to include node_modules
 - **Don't**: Set `AWS_REGION` in Lambda environment variables (reserved)
 - **Do**: Use `process.env.AWS_REGION` (automatically provided by runtime)
+- **Don't**: Run bundling without `user: 'root'` (causes permission errors)
+- **Do**: Set `user: 'root'` in bundling configuration
 
 ### DynamoDB Schema
 - **Don't**: Use same attribute for both partition key and sort key
