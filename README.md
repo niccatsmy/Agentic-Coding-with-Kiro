@@ -17,7 +17,7 @@ cdk deploy --context environment=dev
 
 # Start frontend (after deployment)
 cd ../frontend
-npm start
+npm run dev
 ```
 
 The frontend will be at http://localhost:3000
@@ -69,7 +69,7 @@ npm test
 
 # Frontend
 cd implementation/frontend
-npm start                  # Dev server on port 3000
+npm run dev                # Dev server on port 3000
 
 # Infrastructure
 cd implementation/infrastructure
