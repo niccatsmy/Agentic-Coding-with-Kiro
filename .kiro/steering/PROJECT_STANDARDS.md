@@ -402,21 +402,21 @@ LOG_LEVEL=info
 ## Common Pitfalls to Avoid
 
 ### Lambda Deployment
-- ❌ **Don't**: Use `Code.fromAsset('../backend/dist')` without dependencies
-- ✅ **Do**: Use CDK bundling with `npm ci --omit=dev` to include node_modules
-- ❌ **Don't**: Set `AWS_REGION` in Lambda environment variables (reserved)
-- ✅ **Do**: Use `process.env.AWS_REGION` (automatically provided by runtime)
+- **Don't**: Use `Code.fromAsset('../backend/dist')` without dependencies
+- **Do**: Use CDK bundling with `npm ci --omit=dev` to include node_modules
+- **Don't**: Set `AWS_REGION` in Lambda environment variables (reserved)
+- **Do**: Use `process.env.AWS_REGION` (automatically provided by runtime)
 
 ### DynamoDB Schema
-- ❌ **Don't**: Use same attribute for both partition key and sort key
-- ✅ **Do**: Use single partition key if no sort key needed
-- ❌ **Don't**: Duplicate key names: `Key: { conversationId, conversationId }`
-- ✅ **Do**: Single key: `Key: { conversationId: conversationId }`
+- **Don't**: Use same attribute for both partition key and sort key
+- **Do**: Use single partition key if no sort key needed
+- **Don't**: Duplicate key names: `Key: { conversationId, conversationId }`
+- **Do**: Single key: `Key: { conversationId: conversationId }`
 
 ### Frontend Build Tools
-- ❌ **Don't**: Use Create React App (deprecated, 878+ deprecated packages)
-- ✅ **Do**: Use Vite (modern, 10-100x faster, actively maintained)
+- **Don't**: Use Create React App (deprecated, 878+ deprecated packages)
+- **Do**: Use Vite (modern, 10-100x faster, actively maintained)
 
 ### TypeScript Compilation
-- ❌ **Don't**: Deploy only compiled JS without dependencies
-- ✅ **Do**: Bundle source + node_modules for Lambda deployment
+- **Don't**: Deploy only compiled JS without dependencies
+- **Do**: Bundle source + node_modules for Lambda deployment
