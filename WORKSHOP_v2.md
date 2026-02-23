@@ -1,4 +1,4 @@
-# AWS Kiro Workshop Runbook (v2)
+# Agentic Coding with Kiro (V2)
 
 A guide for running the Agentic Coding with Kiro workshop using spec-driven development.
 
@@ -70,7 +70,7 @@ Kiro specs are *feature-oriented or bug-oriented*. (see: [Kiro Specs](https://ki
 
 ## Phase 0: Foundation (20 min)
 
-The scaffolding that makes everything else work.
+The scaffolding that makes everything else work. Create this as a team so everyone is working from the same `steering` docs.
 
 ### 0.1 Create the project
 
