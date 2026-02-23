@@ -1,0 +1,28 @@
+{
+  "name": "@my-cool-chatbot/infrastructure",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "test": "jest",
+    "cdk": "cdk",
+    "deploy": "cdk deploy",
+    "deploy:dev": "cdk deploy --profile dev",
+    "deploy:prod": "cdk deploy --profile prod",
+    "diff": "cdk diff",
+    "synth": "cdk synth",
+    "destroy": "cdk destroy",
+    "lint": "eslint lib bin --ext .ts",
+    "lint:fix": "eslint lib bin --ext .ts --fix",
+    "clean": "rm -rf dist cdk.out"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.125.0",
+    "constructs": "^10.3.0"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.125.0"
+  }
+}

@@ -1,0 +1,3 @@
+# Hooks
+
+Agent lifecycle scripts.

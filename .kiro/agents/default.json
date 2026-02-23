@@ -1,0 +1,21 @@
+{
+  "name": "default",
+  "resources": [
+    {
+      "type": "file",
+      "uri": "file://.kiro/steering/**/*.md"
+    }
+  ],
+  "includeMcpJson": true,
+  "hooks": [
+    {
+      "type": "agentSpawn",
+      "command": "bash .kiro/hooks/check-spec-status.sh"
+    },
+    {
+      "type": "postToolUse",
+      "matcher": "fs_write",
+      "command": "bash .kiro/hooks/check-spec-size.sh"
+    }
+  ]
+}
