@@ -25,7 +25,9 @@ export class ConversationRepository {
   async get(conversationId: string): Promise<IConversation | null> {
     const result = await this.client.send(new GetCommand({
       TableName: this.tableName,
-      Key: { conversationId, conversationId },
+      Key: {
+        conversationId: conversationId,
+      },
     }));
     return result.Item as IConversation || null;
   }
@@ -47,7 +49,9 @@ export class ConversationRepository {
   async updateLastMessage(conversationId: string, timestamp: number): Promise<void> {
     await this.client.send(new UpdateCommand({
       TableName: this.tableName,
-      Key: { conversationId, conversationId },
+      Key: {
+        conversationId: conversationId,
+      },
       UpdateExpression: 'SET lastMessageAt = :timestamp, messageCount = messageCount + :inc',
       ExpressionAttributeValues: {
         ':timestamp': timestamp,
