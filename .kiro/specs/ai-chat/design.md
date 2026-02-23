@@ -338,8 +338,6 @@ HTTP client with axios, auth interceptors, and typed API methods.
 - Modern tooling with better DX
 - Active maintenance and community support
 
-**Implementation**: Use import.meta.env.VITE_* for environment variables (not process.env.REACT_APP_*)
-
 ### Decision 6: Lambda Deployment with Bundling
 **Choice**: Use CDK bundling to include compiled code + dependencies
 
