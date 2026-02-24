@@ -2,7 +2,7 @@
 
 A guide for running the Agentic Coding with Kiro workshop using spec-driven development.
 
-[Agentic Coding with Kiro](https://catalog.us-east-1.prod.workshops.aws/workshops/011d075f-d6fb-48d4-ad7b-41783305375c/en-US/03-spec)
+Based on the workshop [Agentic Coding with Kiro](https://catalog.us-east-1.prod.workshops.aws/workshops/011d075f-d6fb-48d4-ad7b-41783305375c/en-US/03-spec)
 
 ## Workshop Objectives
 
@@ -13,9 +13,11 @@ A guide for running the Agentic Coding with Kiro workshop using spec-driven deve
 ## Audience & Format
 
 - **Audience**: Developers (familiar with CDK, Lambda, DynamoDB)
-- **Duration**: Half day (2–3 hours)
+- **Duration**: 2–3 hours
 - **Tooling**: Kiro CLI
 - **Goal**: Learn the spec-driven methodology. The chatbot is the vehicle, not the deliverable.
+
+**IMPORTANT NOTE** If running this workshop in an AWS supplied account, use the architecture guidance supplied in the [Architecture Design](https://catalog.us-east-1.prod.workshops.aws/workshops/011d075f-d6fb-48d4-ad7b-41783305375c/en-US/03-spec/01-foundation/04-architecture-design). Substantially deviating from this may result in permission issues when attempting to deploy resources in temporary accounts. 
 
 ---
 
@@ -30,9 +32,12 @@ Kiro IDE and Kiro CLI both support structured planning before implementation, bu
 **How this workshop handles both:**
 
 - **IDE users**: Use the native spec system to create specs. The planning prompts, review checklists, and structure in this runbook guide *what* to put in your specs, regardless of how you create them.
+
 - **CLI users**: The runbook provides prompts, steering docs, and bash hooks that recreate the spec-file workflow manually. The `/plan` agent drives the planning conversation; the execution agent writes the spec files after plan approval.
 
 Steering docs (`.kiro/steering/`) work on both surfaces. The IDE auto-generates foundational files and supports four inclusion modes (always, fileMatch, manual, auto). The CLI loads them for the default agent automatically but needs explicit resource declarations for custom agents.
+
+This workshop was adapted for Kiro CLI users. However prompts can be used within the Kiro IDE. The Spec feature will flow through the design process within the IDE (see: [Specs](https://kiro.dev/docs/specs/))
 
 ---
 
@@ -52,15 +57,15 @@ A spec is **feature-oriented** — it describes something a user needs ("AI-powe
 
 We create one spec, implement from it, then create a second spec. Full cycle first, then repeat the pattern.
 
-| Phase | What Happens | Teaching Point |
+| Phase | What Happens | Why does it matter |
 |---|---|---|
 | **0 — Foundation** | Project setup, steering docs, hooks | Steering docs = how you work. Specs = what you build. |
 | **1 — AI Chat Spec** | Create the "AI Chat Conversations" spec | The 3-file format, EARS criteria, /plan workflow, vertical feature slicing |
 | **2 — Implement from Spec** | Implement tasks from the AI Chat spec | The agent uses the spec to write code |
 | **3 — User Auth Spec** | Create the "User Authentication" spec | Repeating the pattern, cross-spec references |
-| **Wrap-up** | Discuss security hardening spec, Q&A | The pattern is repeatable |
+| **Wrap-up** | Discussion | Pattern is repeatable and requirements shareable|
 
-### Why feature specs
+### Why feature specs?
 
 The original workshop has four sections (infrastructure, backend, frontend, security). Those are implementation *layers*, not features. A user doesn't need "infrastructure" — they need "AI-powered conversations". That feature requires DynamoDB tables (infrastructure), a Lambda handler calling Bedrock (backend), and a chat UI (frontend).
 
@@ -105,9 +110,9 @@ Initialize npm workspaces, TypeScript configs, ESLint, Jest, React — follow th
 
 ### 0.2 Create steering docs
 
-Use the templates in the [setup](https://catalog.us-east-1.prod.workshops.aws/workshops/011d075f-d6fb-48d4-ad7b-41783305375c/en-US/03-spec/01-foundation/01-project-setup) for inspuration.
+Use the templates in the [setup](https://catalog.us-east-1.prod.workshops.aws/workshops/011d075f-d6fb-48d4-ad7b-41783305375c/en-US/03-spec/01-foundation/01-project-setup) for inspiration on prompting to create your steering docs.
 
-Steering docs go in `.kiro/steering/` and are loaded into the agent's context automatically. They capture *how you work* — standards, conventions, architecture guidelines. They do NOT capture what you're building (that's what specs are for).
+Steering docs go in `.kiro/steering/` and are loaded into the agent's context automatically. They capture *how you work*, the standards, conventions, architecture guidelines for your team or project. They do not capture what you're building as that's what specs are for.
 
 | File | Inclusion | Purpose |
 |---|---|---|
@@ -125,13 +130,13 @@ inclusion: always
 ```
 (or `fileMatch` with a `fileMatchPattern` for targeted docs)
 
-Inclusion determines when the doc is loaded. `always` means it's included into every conversation, regardless of what files you're working on. Use this for global context like architecture decisions and coding standards.
+Inclusion determines when the doc is loaded. Using `always` means it's included into every conversation, regardless of what files you're working on. Use this for global context like architecture decisions and coding standards.
 
 #### What goes in steering docs:
 
 **Include:** Tech stack decisions and rationale, coding conventions, testing standards, AWS best practices, security guidelines, file naming patterns, communication patterns (REST, JSON, JWT), performance targets.
 
-**Do not include:** Feature requirements, user stories, product scope. Those belong in specs. Steering docs describe *how you work*, not *what you're building*. The Kiro docs are explicit about this: "This pattern defines how you work, not what you're building."
+**Do not include:** Feature requirements, user stories, product scope. Those belong in specs. The Kiro docs are explicit about this: "This pattern defines how you work, not what you're building."
 
 The agent will follow these conventions when writing code without being told each time.
 
@@ -140,6 +145,8 @@ The agent will follow these conventions when writing code without being told eac
 Most steering docs (project-context, project-standards, aws-architecture, security-requirements) capture domain knowledge your team already has. Write those directly.
 
 The **spec-structure** doc is different — it defines how spec-driven development works in your project. Use this prompt to have the agent create it:
+
+Example prompt to guide spec driven process for this workshop:
 
 ```md
 Create a steering doc at .kiro/steering/spec-structure.md that defines how
@@ -193,39 +200,43 @@ Verify with `/mcp` — you should see the server connected. MCP servers are opti
 
 You may need to re-start the cli to see the MCP loaded.
 
+[Optional] Perhaps there are other MCPs you want to include? Popular options with official MCP servers include Github, [Atlasssian](https://www.atlassian.com/blog/announcements/remote-mcp-server), or the [AWS Diagram MCP](https://awslabs.github.io/mcp/servers/aws-diagram-mcp-server)
+
 ### 0.4 Hooks: IDE vs CLI
 
-The workshop describes hooks using the **Kiro IDE Hook UI** — a command palette where you name a hook, pick a trigger, and write natural language actions. That's IDE-only.
+Hooks automate validation and other tasks during the agent lifecycle. The two tools handle them differently:
 
-In **Kiro CLI**, hooks are different:
-- Configured in `.kiro/agents/default.json` (not a UI)
-- Triggered by agent lifecycle events (`agentSpawn`, `postToolUse`, `preToolUse`, `userPromptSubmit`, `stop`) — not manual buttons or file saves
-- Actions are **bash scripts** (not natural language prompts)
-- Script stdout gets injected into the agent's context
+**Kiro IDE** — Hooks are defined as `.kiro.hook` files in `.kiro/hooks/` and fire based on events like file saves, file deletions, or manual triggers. They're not tied to a specific agent. Actions can be natural language prompts ("Ask Kiro") or shell commands. They work automatically for everyone on the project.
 
-**How the workshop's two hooks map to CLI:**
+**Kiro CLI** — Hooks are agent-level. They're defined inside an agent config file (`.kiro/agents/<name>.json`) and only fire when that agent is active. Triggers are lifecycle events: `agentSpawn`, `userPromptSubmit`, `preToolUse`, `postToolUse`, `stop`. Actions are shell commands only. The built-in default agent (`kiro_default`) does not support custom hooks — you must create a named custom agent.
 
-| Workshop Hook | What it does | CLI Equivalent | CLI Trigger |
-|---|---|---|---|
-| Specification Validator | Checks specs exist, validates sections, recommends next steps | `check-spec-status.sh` | `agentSpawn` (every agent start) |
-| Documentation Sync | Validates specs on write: sizing, cross-refs, section completeness | `check-spec-size.sh` | `postToolUse` on `fs_write` (after agent writes a file) |
+This means: in the IDE, hooks fire for everyone automatically. In the CLI, you need to create a custom agent and switch to it.
 
-**If running this workshop in Kiro IDE**: Follow the workshop's Hook UI instructions directly. Create the two hooks with natural language actions as written.
+**If running this workshop in Kiro IDE**: Follow the workshop's Hook UI instructions directly. Create the two hooks with natural language actions as written. They'll fire automatically.
 
-**If running in Kiro CLI**: Use the prompt below to have the agent create the hooks.
+**If running in Kiro CLI**: You can create a custom agent with hooks (next step). This is optional — the spec-driven workflow works without hooks. Hooks add automated validation but aren't required.
 
-### 0.5 Create agent config and hooks (CLI only)
+### 0.5 Custom agents and hooks [CLI only — optional]
 
-Give the agent this prompt:
+#### What are custom agents?
+
+Custom agents let you configure specialised behaviours in Kiro CLI: which tools are available, what resources are loaded, and what hooks fire. 
+
+Agents are defined in `.kiro/agents/<name>.json` (project-level) or `~/.kiro/agents/<name>.json` (global). Switch between agents with `/agent swap <name>`.
+
+#### Creating a spec-dev agent with hooks
+
+You can run `/agent create spec-dev` and set up the config file or try prompting:
 
 ```
-Set up the Kiro CLI agent configuration and hooks for spec-driven development.
+Create a custom Kiro CLI agent for spec-driven development.
 
 Create these 3 files:
 
-1. .kiro/agents/default.json — the default agent config:
-   - name: "default"
-   - resources: load all steering docs (file://.kiro/steering/**/*.md)
+1. .kiro/agents/spec-dev.json — a custom agent config:
+   - name: "spec-dev"
+   - description: "Spec-driven development agent with validation hooks"
+   - resources: load steering docs (file://.kiro/steering/**/*.md)
    - includeMcpJson: true
    - hooks:
      - agentSpawn: run "bash .kiro/hooks/check-spec-status.sh"
@@ -238,7 +249,7 @@ Create these 3 files:
      - requirements.md: must contain EARS criteria (WHEN/SHALL patterns)
      - design.md: must contain architecture/data model/API/interface sections
      - tasks.md: must contain task checkboxes (- [ ])
-   - Check total line count per spec against 250-line budget
+   - Check total line count per spec against 300-line budget
    - Report: specs ready, specs incomplete (with specific issues), no specs yet
    - If no specs exist, suggest starting with the first feature spec
 
@@ -257,8 +268,17 @@ Create these 3 files:
 
 Both hook scripts must be executable bash scripts.
 Make them executable after creating.
-Verify the hooks work.
 ```
+
+Then switch to the agent:
+
+```
+/agent swap spec-dev
+```
+
+You'll need to swap to this agent at the start of each new conversation. The built-in `kiro_default` agent doesn't run these hooks — only the `spec-dev` agent does.
+
+**If you prefer not to use a custom agent, skip this step.**
 
 ### 0.6 Commit foundation
 
