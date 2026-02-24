@@ -33,7 +33,7 @@
 ┌─────────────────────────────────────────────────────────────────┐
 │                        LAMBDA LAYER                             │
 │  ┌──────────────────────────────────────────────────────────┐  │
-│  │  ChatHandler (Node.js 20, TypeScript)                    │  │
+│  │  ChatHandler (Node.js 22, TypeScript)                    │  │
 │  │  ┌────────────────┐  ┌──────────────┐  ┌──────────────┐ │  │
 │  │  │  ChatService   │  │  AIService   │  │  ConvService │ │  │
 │  │  └────────────────┘  └──────────────┘  └──────────────┘ │  │
@@ -41,7 +41,7 @@
 │  │  │  MessageRepository / ConversationRepository        │ │  │
 │  │  └────────────────────────────────────────────────────┘ │  │
 │  │  ┌────────────────────────────────────────────────────┐ │  │
-│  │  │  Validation (Joi schemas)                          │ │  │
+│  │  │  Validation (Zod schemas)                          │ │  │
 │  │  └────────────────────────────────────────────────────┘ │  │
 │  └──────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
@@ -229,7 +229,7 @@ DynamoDB table for storing messages with conversationId partition key and timest
 REST API with 5 endpoints for conversation and message operations, CORS enabled.
 
 **ChatHandler (Lambda)**
-Node.js 20 Lambda function handling all API requests, with IAM permissions for DynamoDB and Bedrock.
+Node.js 22 Lambda function handling all API requests, with IAM permissions for DynamoDB and Bedrock.
 
 ### Backend Services
 
@@ -248,7 +248,7 @@ Business logic for message handling. Orchestrates user message save, AI call, an
 **AIService**
 Bedrock integration service. Handles Claude API calls with prompt compaction and error handling.
 
-**ValidationSchemas (Joi)**
+**ValidationSchemas (Zod)**
 Input validation schemas for all request types.
 
 ### Frontend Components

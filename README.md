@@ -39,7 +39,7 @@ MyCoolChatbot/
 
 ## Prerequisites
 
-- Node.js >= 20.0.0
+- Node.js >= 22.0.0
 - npm >= 10.0.0
 - AWS CLI v2.x configured
 - AWS CDK CLI (`npm install -g aws-cdk`)
@@ -90,7 +90,7 @@ See [chatbot-app spec](.kiro/specs/chatbot-app/design.md) for system architectur
 
 **Tech Stack:**
 - **Frontend**: React 18, TypeScript, Vite (not Create React App), AWS Cloudscape Design System
-- **Backend**: AWS Lambda (Node.js 20), TypeScript
+- **Backend**: AWS Lambda (Node.js 22), TypeScript
 - **Infrastructure**: AWS CDK, DynamoDB, API Gateway, Cognito, Bedrock
 - **Testing**: Jest, React Testing Library, Vitest
 - **Tooling**: ESLint, Prettier, Husky

@@ -106,11 +106,11 @@ export class ChatbotApiStack extends Stack {
     // Lambda with bundled dependencies
     const handler = new Function(this, 'ApiHandler', {
       functionName: `${props.projectName}-${props.environment}-api-handler`,
-      runtime: Runtime.NODEJS_20_X,
+      runtime: Runtime.NODEJS_22_X,
       handler: 'index.handler',
       code: Code.fromAsset('../backend', {
         bundling: {
-          image: Runtime.NODEJS_20_X.bundlingImage,
+          image: Runtime.NODEJS_22_X.bundlingImage,
           command: [
             'bash', '-c',
             'npm install --omit=dev --cache /tmp/.npm && cp -r . /asset-output/',

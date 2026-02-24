@@ -51,7 +51,7 @@
 - `implementation/backend/src/services/ConversationService.ts`
 - `implementation/backend/src/services/AIService.ts`
 - `implementation/backend/src/services/ChatService.ts`
-- `implementation/backend/src/validation/schemas.ts` - Joi schemas
+- `implementation/backend/src/validation/schemas.ts` - Zod schemas
 - `implementation/backend/src/index.ts` - Lambda handler
 
 ### Frontend (React)
@@ -149,7 +149,7 @@ To complete the implementation:
 - @aws-sdk/client-bedrock-runtime
 - @aws-sdk/client-dynamodb
 - @aws-sdk/lib-dynamodb
-- joi (validation)
+- zod (validation)
 - uuid
 
 **Frontend**:

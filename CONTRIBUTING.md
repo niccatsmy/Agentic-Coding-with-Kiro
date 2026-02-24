@@ -3,7 +3,7 @@
 ## Getting Started
 
 ### Prerequisites
-- Node.js 20.x or later
+- Node.js 22.x or later
 - AWS CLI configured
 - AWS CDK CLI installed (`npm install -g aws-cdk`)
 - Git
