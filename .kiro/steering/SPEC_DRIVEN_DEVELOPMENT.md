@@ -68,11 +68,11 @@ When working on a component, always check its upstream dependencies:
 Specs are loaded into the agent's context window via `@` references. Oversized specs waste context and crowd out the code the agent needs to see. Write specs for the agent, not for an auditor.
 
 **Target line counts per file:**
-- requirements.md: under 80 lines
-- design.md: under 120 lines
-- tasks.md: under 60 lines
+- requirements.md: under 110 lines
+- design.md: under 160 lines
+- tasks.md: under 80 lines
 
-**Total per component: under 250 lines across all three files.**
+**Total per component: under 350 lines across all three files.**
 
 ### What to include
 
@@ -302,7 +302,7 @@ Brief description of responsibility.
 ## Best Practices
 
 ### Do
-- Keep specs under 250 lines total
+- Keep specs under 350 lines total
 - Use TypeScript interfaces for data models
 - Reference upstream specs for integration points
 - Update tasks.md as you complete work
@@ -331,6 +331,6 @@ Brief description of responsibility.
 - [ ] Data models use TypeScript interfaces
 - [ ] API contracts specify request/response types
 - [ ] Tasks are ordered and have dependencies noted
-- [ ] Total line count under 250
+- [ ] Total line count under 350
 - [ ] No implementation details in requirements
 - [ ] No duplicate information across files
